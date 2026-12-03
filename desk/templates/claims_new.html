@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}New request{% endblock %}
+{% block body %}
+<h1>New pre-auth request</h1>
+{% if banner %}<p class="msg msg-warn" role="alert">{{ banner }}
+  {% if existing %}<a href="/claims/{{ existing }}">Open existing request {{ existing }}</a>{% endif %}</p>{% endif %}
+<form method="post" action="/claims/new" class="form" data-busy="Submitting…">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% macro field(id, label, hint, type='text', min=None, max=None) %}
+  <label for="{{ id }}">{{ label }}</label>
+  <input id="{{ id }}" name="{{ id }}" type="{{ type }}"{% if min is not none %} min="{{ min }}"{% endif %}{% if max is not none %} max="{{ max }}" step="1"{% endif %} value="{{ values.get(id, '') }}" required
+         aria-describedby="{{ id }}-hint" {% if errors.get(id) %}aria-invalid="true"{% endif %}>
+  <span class="hint" id="{{ id }}-hint">{{ hint }}</span>
+  {% if errors.get(id) %}<span class="field-error" role="alert">{{ errors[id] }}</span>{% endif %}
+  {% endmacro %}
+  {% macro choice(id, label, hint, options) %}
+  <label for="{{ id }}">{{ label }}</label>
+  <select id="{{ id }}" name="{{ id }}" required aria-describedby="{{ id }}-hint" {% if errors.get(id) %}aria-invalid="true"{% endif %}>
+    <option value=""{% if not values.get(id) %} selected{% endif %} disabled>Choose…</option>
+    {% for o in options %}<option value="{{ o }}"{% if values.get(id) == o %} selected{% endif %}>{{ o }}</option>
+    {% endfor %}<option value="other"{% if values.get(id) == 'other' %} selected{% endif %}>Other (not listed)</option>
+  </select>
+  <span class="hint" id="{{ id }}-hint">{{ hint }}</span>
+  {% if errors.get(id) %}<span class="field-error" role="alert">{{ errors[id] }}</span>{% endif %}
+  {% endmacro %}
+  {{ field('policy_number', 'Policy number', 'Letters, digits, dash. Example: POL-1001') }}
+  {{ field('patient_id', 'Patient ID', 'Hospital patient reference') }}
+  {{ field('admit_date', 'Admission date', 'YYYY-MM-DD, IST') }}
+  {{ field('requested_amount', 'Requested amount (rupees)', 'Whole rupees. Example: 85000') }}
+  {{ choice('condition', 'Condition', 'The admitting condition. Choose Other if it is not listed; the request then goes to a medical officer.', vocab.conditions) }}
+  {{ choice('procedure', 'Procedure', 'The planned procedure. Choose Other if it is not listed; the request then goes to a medical officer.', vocab.procedures) }}
+  {{ field('room_rent_per_day', 'Room rent per day (rupees)', 'Whole rupees, 1 to ' ~ bounds.room_rent_max ~ '. Example: 3000', 'number', 1, bounds.room_rent_max) }}
+  {{ field('days', 'Days', 'Expected length of stay, 1 to ' ~ bounds.days_max ~ ' days. Room rent × days must not exceed the requested amount.', 'number', 1, bounds.days_max) }}
+  <label for="line_items">Line items</label>
+  <textarea id="line_items" name="line_items" rows="4" aria-describedby="line_items-hint">{{ values.get('line_items', '') }}</textarea>
+  <span class="hint" id="line_items-hint">One per line: description | amount. Example: Room rent | 6000</span>
+  {% if errors.get('line_items') %}<span class="field-error" role="alert">{{ errors['line_items'] }}</span>{% endif %}
+  {{ field('doc_name', 'Document name', 'Example: discharge summary') }}
+  <label for="doc_text">Document text</label>
+  <textarea id="doc_text" name="doc_text" rows="6" required>{{ values.get('doc_text', '') }}</textarea>
+  <button type="submit" class="btn">Submit request</button>
+</form>
+{% endblock %}

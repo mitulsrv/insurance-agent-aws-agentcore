@@ -1,0 +1,19 @@
+[project]
+name = "cashless"
+version = "0.1.0"
+description = "Health-insurance pre-authorisation agent on AWS Bedrock AgentCore: approves, never denies."
+requires-python = ">=3.11"  # Lambda runtime target: python3.12
+dependencies = [
+  "boto3>=1.44.16",  # has the AgentCore harness and policy APIs
+  "fastapi",
+  "jinja2",
+  "httpx",
+  "uvicorn",
+  "pyjwt[crypto]",  # desk/app.py CognitoVerifier (JWKS), imported lazily
+]
+
+[project.scripts]
+mo-decide = "cli.mo_decide:main"
+
+[tool.setuptools]
+packages = ["cashless", "tools", "intake", "desk", "cli", "seed"]

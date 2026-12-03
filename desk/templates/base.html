@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Cashless desk{% endblock %} · Cashless</title>
+<!-- External font fetch: IBM Plex from Google Fonts; the CSS falls back to local fonts if blocked. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="bar"><div class="col bar-in">
+  <a class="brand" href="/claims">Cashless desk</a>
+  {% if ident %}
+  <span class="badge {{ 'badge-staff' if ident.group == 'staff' else '' }}">{{ 'Insurer staff' if ident.group == 'staff' else 'Hospital desk' }}</span>
+  <nav class="nav">
+    <a href="/claims">Requests</a>
+    {% if ident.group == 'hospital' %}<a href="/claims/new">New request</a>{% endif %}
+    <form method="post" action="/logout" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="linkbtn" type="submit">Sign out</button></form>
+  </nav>
+  {% endif %}
+</div></header>
+<main class="col">
+{% block body %}{% endblock %}
+</main>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ card.claim_id }}{% endblock %}
+{% block body %}
+{% if notice %}<p class="msg msg-warn" role="status">{{ notice }}</p>{% endif %}
+<section class="statuscard" aria-labelledby="sc-h">
+  <h1 id="sc-h">Pre-auth request <span class="mono">{{ card.claim_id }}</span></h1>
+  <dl class="facts">
+    <div><dt>Policy</dt><dd class="mono">{{ card.policy_id }}</dd></div>
+    <div><dt>Requested amount</dt><dd class="mono">{{ card.requested_amount_display or '' }}</dd></div>
+    {% if card.approved_amount_display %}<div><dt>Approved amount</dt><dd class="mono">{{ card.approved_amount_display }}</dd></div>{% endif %}
+    <div><dt>Status</dt><dd><span class="status status-{{ card.color }}">{{ card.status }}</span></dd></div>
+    {% if card.deadline %}<div><dt>Deadline</dt><dd>{{ card.deadline.display }}</dd></div>{% endif %}
+    {% if card.ref %}<div><dt>Reference</dt><dd class="mono">{{ card.ref }}</dd></div>{% endif %}
+  </dl>
+  {% if card.documents_requested %}<p>Documents requested: {{ card.documents_requested | join(', ') }}</p>{% endif %}
+  <h2>Documents</h2>
+  {% if card.documents %}
+  <ul class="docs">{% for d in card.documents %}<li><span class="mono">{{ d.name }}</span> <span class="docstate">{{ d.state }}</span></li>{% endfor %}</ul>
+  {% else %}<p class="hint">No documents on this request.</p>{% endif %}
+  <p class="steps">{% if steps %}Last agent turn: {{ steps | join(' → ') }}{% else %}No agent steps recorded for this session.{% endif %}</p>
+  {% if can_retry %}
+  <form method="post" action="/claims/{{ card.claim_id }}/retry-escalation" class="inline" data-busy="Retrying…">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button class="btn btn-secondary" type="submit">Retry escalation</button>
+  </form>
+  {% endif %}
+</section>
+
+<section aria-labelledby="chat-h">
+  <h2 id="chat-h">Messages</h2>
+  {% if messages %}
+  <ol class="thread">
+    {% for m in messages %}
+    <li class="msgrow msgrow-{{ m.role }}"><span class="who">{{ 'You' if m.role == 'user' else 'Cashless desk' }} · {{ m.time }} IST</span>
+      <p>{{ m.text }}</p></li>
+    {% endfor %}
+  </ol>
+  {% else %}<p class="hint">No messages yet.</p>{% endif %}
+  <form method="post" action="/claims/{{ card.claim_id }}/chat" class="form" data-busy="Sending…" data-slow="Still working — your request is safe.">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="text">Message</label>
+    <textarea id="text" name="text" rows="3" maxlength="4000" required></textarea>
+    <button class="btn" type="submit">Send</button>
+    <p class="hint slow" hidden>Still working — your request is safe.</p>
+  </form>
+</section>
+{% endblock %}

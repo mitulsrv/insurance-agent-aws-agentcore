@@ -1,0 +1,90 @@
+{
+  "POL-STD": {
+    "status": "active",
+    "sum_insured": 1000000,
+    "remaining_si": 1000000,
+    "copay_pct": 0,
+    "room_rent_cap_per_day": 5000,
+    "waiting_periods": {},
+    "exclusions": [],
+    "procedure_caps": {},
+    "conditions": [
+      "appendicitis",
+      "fracture",
+      "osteoarthritis"
+    ],
+    "procedures": [
+      "appendectomy",
+      "fixation",
+      "knee replacement"
+    ]
+  },
+  "POL-LOWSI": {
+    "status": "active",
+    "sum_insured": 300000,
+    "remaining_si": 300000,
+    "copay_pct": 0,
+    "room_rent_cap_per_day": 5000,
+    "waiting_periods": {},
+    "exclusions": [],
+    "procedure_caps": {},
+    "conditions": [
+      "coronary artery disease"
+    ],
+    "procedures": [
+      "CABG"
+    ]
+  },
+  "POL-PED": {
+    "status": "active",
+    "sum_insured": 1000000,
+    "remaining_si": 1000000,
+    "copay_pct": 0,
+    "room_rent_cap_per_day": 5000,
+    "waiting_periods": {
+      "diabetes mellitus": "2027-06-01"
+    },
+    "exclusions": [],
+    "procedure_caps": {},
+    "conditions": [
+      "diabetes mellitus"
+    ],
+    "procedures": [
+      "insulin stabilisation"
+    ]
+  },
+  "POL-EXCL": {
+    "status": "active",
+    "sum_insured": 1000000,
+    "remaining_si": 1000000,
+    "copay_pct": 0,
+    "room_rent_cap_per_day": 5000,
+    "waiting_periods": {},
+    "exclusions": [
+      "cosmetic surgery"
+    ],
+    "procedure_caps": {},
+    "conditions": [
+      "cosmetic surgery"
+    ],
+    "procedures": [
+      "rhinoplasty"
+    ]
+  },
+  "POL-COPAY": {
+    "status": "active",
+    "sum_insured": 1000000,
+    "remaining_si": 1000000,
+    "copay_pct": 10,
+    "room_rent_cap_per_day": 5000,
+    "waiting_periods": {},
+    "exclusions": [],
+    "procedure_caps": {},
+    "conditions": [
+      "cataract"
+    ],
+    "procedures": [
+      "phacoemulsification"
+    ]
+  }
+}

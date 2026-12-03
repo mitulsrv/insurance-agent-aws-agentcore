@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<h1>Sign in</h1>
+{% if error %}<p class="msg msg-warn" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/login" class="form" data-busy="Signing in…">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit" class="btn">Sign in</button>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+.gstack/
+.superpowers/
+.env*
+build/
+__pycache__/
+.venv/
+results/
+.pytest_cache/
+*.egg-info/
+SETUP.md
+WHAT_BROKE.md

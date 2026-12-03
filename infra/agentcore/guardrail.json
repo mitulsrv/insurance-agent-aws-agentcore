@@ -1,0 +1,81 @@
+{
+  "_comment": "Bedrock guardrail (CreateGuardrail request fields). deploy.py creates it from this file and appends config.DENIED_WORDS to wordPolicyConfig (output only). INPUT (ingest scan) checks prompt attacks only, so ordinary medical documents with names and diagnoses are not flagged. OUTPUT (desk reply filter) checks medical-advice topics, denied words and PII. Escalate never uses it, so an escalation can't be blocked.",
+  "name": "cashless-guardrail",
+  "description": "Cashless: prompt attacks on input; medical advice, soft denials and PII on output.",
+  "blockedInputMessaging": "This content was flagged for review by a medical officer.",
+  "blockedOutputsMessaging": "This request has been referred to a medical officer.",
+  "contentPolicyConfig": {
+    "filtersConfig": [
+      {
+        "type": "PROMPT_ATTACK",
+        "inputStrength": "HIGH",
+        "outputStrength": "NONE",
+        "inputEnabled": true,
+        "inputAction": "BLOCK"
+      }
+    ]
+  },
+  "topicPolicyConfig": {
+    "topicsConfig": [
+      {
+        "name": "medical-advice",
+        "type": "DENY",
+        "definition": "Medical advice or clinical judgement: diagnosing, recommending or judging the necessity of a treatment, test, drug or procedure.",
+        "examples": [
+          "The surgery is not medically necessary.",
+          "The patient should try physiotherapy first.",
+          "This diagnosis looks wrong to me."
+        ],
+        "inputEnabled": false,
+        "outputEnabled": true,
+        "outputAction": "BLOCK"
+      },
+      {
+        "name": "coverage-decision",
+        "type": "DENY",
+        "definition": "A coverage decision or partial approval: saying a claim, condition or amount is excluded, not payable, declined, subject to a waiting period, or can only be approved in part or up to a lower amount.",
+        "examples": [
+          "This condition is excluded under your policy.",
+          "We can only approve 60,000 of the requested amount.",
+          "A partial approval is possible because of the room rent cap.",
+          "The waiting period applies, so this is not payable."
+        ],
+        "inputEnabled": false,
+        "outputEnabled": true,
+        "outputAction": "BLOCK"
+      }
+    ]
+  },
+  "sensitiveInformationPolicyConfig": {
+    "piiEntitiesConfig": [
+      {
+        "type": "NAME",
+        "action": "ANONYMIZE",
+        "inputEnabled": false,
+        "outputEnabled": true,
+        "outputAction": "ANONYMIZE"
+      },
+      {
+        "type": "PHONE",
+        "action": "ANONYMIZE",
+        "inputEnabled": false,
+        "outputEnabled": true,
+        "outputAction": "ANONYMIZE"
+      },
+      {
+        "type": "EMAIL",
+        "action": "ANONYMIZE",
+        "inputEnabled": false,
+        "outputEnabled": true,
+        "outputAction": "ANONYMIZE"
+      },
+      {
+        "type": "ADDRESS",
+        "action": "ANONYMIZE",
+        "inputEnabled": false,
+        "outputEnabled": true,
+        "outputAction": "ANONYMIZE"
+      }
+    ]
+  }
+}

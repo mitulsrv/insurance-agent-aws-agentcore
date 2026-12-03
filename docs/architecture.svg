@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" width="1000" height="690" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+  <title id="t">Cashless architecture: nested enforcement rings</title>
+  <desc id="d">The model sits at the centre. Around it are the Policy engine, the Lambda checks, IAM and the human medical officer. The request flows from the hospital desk through the harness and Gateway to the Lambda tools and DynamoDB.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#37474f"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="690" fill="#fafafa"/>
+
+  <!-- rings, outermost first -->
+  <circle cx="320" cy="345" r="310" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+  <circle cx="320" cy="345" r="250" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <circle cx="320" cy="345" r="190" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <circle cx="320" cy="345" r="130" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <circle cx="320" cy="345" r="70" fill="#ffffff" stroke="#37474f" stroke-width="2.5"/>
+
+  <g text-anchor="middle" fill="#212121">
+    <text x="320" y="68" font-size="15" font-weight="700" fill="#4527a0">HUMAN (H)</text>
+    <text x="320" y="86" font-size="12">medical officer: only deny / modify</text>
+    <text x="320" y="130" font-size="15" font-weight="700" fill="#0d47a1">IAM (I)</text>
+    <text x="320" y="148" font-size="12">no delete, MO-only final_decision</text>
+    <text x="320" y="192" font-size="15" font-weight="700" fill="#1b5e20">LAMBDA CHECKS (L)</text>
+    <text x="320" y="210" font-size="12">checks 0 to 7, ledger conditions</text>
+    <text x="320" y="252" font-size="14" font-weight="700" fill="#bf360c">POLICY</text>
+    <text x="320" y="268" font-size="11.5">Cedar C · Temporal T · GP</text>
+    <text x="320" y="337" font-size="15" font-weight="700">MODEL</text>
+    <text x="320" y="355" font-size="11.5">Claude on Bedrock</text>
+    <text x="320" y="371" font-size="11.5">prompt (P): weakest</text>
+  </g>
+
+  <!-- request flow -->
+  <g font-size="13" text-anchor="middle" fill="#212121" stroke="#37474f" stroke-width="1.5">
+    <rect x="690" y="40" width="270" height="44" rx="6" fill="#ffffff"/>
+    <rect x="690" y="112" width="270" height="44" rx="6" fill="#ffffff"/>
+    <rect x="690" y="184" width="270" height="44" rx="6" fill="#fff3e0"/>
+    <rect x="690" y="256" width="270" height="44" rx="6" fill="#e8f5e9"/>
+    <rect x="690" y="328" width="270" height="44" rx="6" fill="#ffffff"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#212121">
+    <text x="825" y="66">Hospital desk (Cognito identity)</text>
+    <text x="825" y="138">AgentCore harness (model)</text>
+    <text x="825" y="210">Gateway + Policy engine</text>
+    <text x="825" y="282">Lambda tools (own IAM roles)</text>
+    <text x="825" y="354">DynamoDB (ledger, decisions log)</text>
+  </g>
+  <g stroke="#37474f" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M825 84 V110"/>
+    <path d="M825 156 V182"/>
+    <path d="M825 228 V254"/>
+    <path d="M825 300 V326"/>
+  </g>
+  <text x="690" y="26" font-size="13" font-weight="700" fill="#212121">Request flow</text>
+
+  <!-- key -->
+  <g font-size="12" fill="#212121">
+    <text x="690" y="414" font-weight="700" font-size="13">What each ring stops</text>
+    <text x="690" y="438">Model: nothing is trusted; it only proposes.</text>
+    <text x="690" y="460">Policy: over-ceiling, staff approve, no lookup,</text>
+    <text x="704" y="476">second approve, injected tool input.</text>
+    <text x="690" y="498">Lambda: wrong hospital, amount mismatch, ledger</text>
+    <text x="704" y="514">conditions. Re-validates every Policy rule.</text>
+    <text x="690" y="536">IAM: a tool role cannot write a final decision</text>
+    <text x="704" y="552">or delete a ledger or decision item.</text>
+    <text x="690" y="574">Human: deny, reduce and modify exist only here.</text>
+    <text x="690" y="606" font-style="italic">Reply filter and ingest guardrail sit in the</text>
+    <text x="690" y="622" font-style="italic">desk backend, outside the model.</text>
+    <text x="690" y="652" font-style="italic">Config shapes are UNVERIFIED until checked on AWS.</text>
+  </g>
+</svg>

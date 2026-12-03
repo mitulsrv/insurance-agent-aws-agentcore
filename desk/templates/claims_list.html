@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Requests{% endblock %}
+{% block body %}
+<h1>Pre-auth requests</h1>
+{% if failed %}
+<p class="msg msg-warn" role="alert">Couldn't load claims. <a href="/claims">Retry.</a></p>
+{% elif not cards %}
+<div class="empty">
+  <p>No pre-auth requests yet.</p>
+  {% if ident.group == 'hospital' %}<a class="btn" href="/claims/new">New request</a>{% endif %}
+</div>
+{% else %}
+<table class="list">
+  <thead><tr><th scope="col">Claim</th><th scope="col">Policy</th><th scope="col" class="num">Amount</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {% for c in cards %}
+  <tr>
+    <td class="mono"><a href="/claims/{{ c.claim_id }}">{{ c.claim_id }}</a></td>
+    <td class="mono">{{ c.policy_id }}</td>
+    <td class="mono num">{{ c.requested_amount_display or '' }}</td>
+    <td><span class="status status-{{ c.color }}">{{ c.status }}</span></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
